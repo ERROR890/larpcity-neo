@@ -358,13 +358,13 @@ if(LARP_TESTS)
   # SGD5 + DEFLATE against zlib-rs: the first 300 cases the Rust harness printed.
   add_test(NAME refdiff_sgd5 COMMAND ${CMAKE_COMMAND}
     -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=sgd5
-    "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/formats/sgd5_corpus.bin 300"
+    "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/formats/sgd5_corpus.bin\" 300"
     -DOUT=${PROJECT_BINARY_DIR}/sgd5_out.txt
     -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/formats/sgd5_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # console_insn::classify vs larp-loader (iced-x86): 5,000 windows; and the SSE4a/loop math.
   add_test(NAME refdiff_insn COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=insn "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/loader_insn_corpus.bin"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=insn "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/loader_insn_corpus.bin\""
     -DOUT=${PROJECT_BINARY_DIR}/insn_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/loader_insn_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   add_test(NAME refdiff_insn_math COMMAND ${CMAKE_COMMAND}
@@ -398,32 +398,32 @@ if(LARP_TESTS)
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # larp-shader ir.rs (SSA form and its transforms) vs the Rust on synthetic programs: 2,000 of 20,000.
   add_test(NAME refdiff_ir COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=ir "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/ir_programs_20000.txt 2000"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=ir "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/ir_programs_20000.txt\" 2000"
     -DOUT=${PROJECT_BINARY_DIR}/ir_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/ir_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # larp-shader spill.rs (spilled user-data table) vs the Rust: 1,500 programs of the Rust's `refdiff spill-gen`.
   add_test(NAME refdiff_spill COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=spill "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/spill_programs_1500.txt"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=spill "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/spill_programs_1500.txt\""
     -DOUT=${PROJECT_BINARY_DIR}/spill_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/spill_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # larp-shader structure.rs (per-lane form, lane booleans) vs the Rust: 1,000 of the 20,000 ir programs,
   # and 1,500 of 3,000 lane-mask programs (the Rust's `refdiff structure-gen`).
   add_test(NAME refdiff_structure COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=structure "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/ir_programs_20000.txt 1000"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=structure "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/ir_programs_20000.txt\" 1000"
     -DOUT=${PROJECT_BINARY_DIR}/structure_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/structure_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   add_test(NAME refdiff_structure_masks COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=structure "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/structure_programs_1500.txt"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=structure "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/structure_programs_1500.txt\""
     -DOUT=${PROJECT_BINARY_DIR}/structure_masks_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/structure_masks_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # larp-shader resource.rs (descriptor and address tracking) vs the Rust: 800 of 20,000 descriptor programs
   # (the Rust's `refdiff resource-gen`), and 600 of the 20,000 ir programs.
   add_test(NAME refdiff_resource COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=resource "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/resource_programs_800.txt"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=resource "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/resource_programs_800.txt\""
     -DOUT=${PROJECT_BINARY_DIR}/resource_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/resource_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   add_test(NAME refdiff_resource_ir COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=resource "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/ir_programs_20000.txt 600"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=resource "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/ir_programs_20000.txt\" 600"
     -DOUT=${PROJECT_BINARY_DIR}/resource_ir_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/resource_ir_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # larp-shader emit/bitcode.rs, container.rs and sampler.rs vs the Rust on synthetic cases: 2,000 of 50,000
@@ -450,7 +450,7 @@ if(LARP_TESTS)
   target_sources(larp_unit PRIVATE tests/unit/shader/emit_wave_test.cpp)
   foreach(module wave counted threading)
     add_test(NAME refdiff_emit_${module} COMMAND ${CMAKE_COMMAND}
-      -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=emit "-DARGS=${module} ${PROJECT_SOURCE_DIR}/tests/unit/emit_programs_1500.txt"
+      -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=emit "-DARGS=${module} \"${PROJECT_SOURCE_DIR}/tests/unit/emit_programs_1500.txt\""
       -DOUT=${PROJECT_BINARY_DIR}/emit_${module}_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/emit_${module}_golden.txt
       -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   endforeach()
@@ -459,18 +459,18 @@ if(LARP_TESTS)
   # `refdiff by-hash-gen`.
   target_sources(larp_unit PRIVATE tests/unit/shader/emit_rules_test.cpp tests/unit/shader/emit_sites_test.cpp)
   add_test(NAME refdiff_emit_by_hash COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=emit "-DARGS=by-hash ${PROJECT_SOURCE_DIR}/tests/unit/by_hash_cases_400.txt"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=emit "-DARGS=by-hash \"${PROJECT_SOURCE_DIR}/tests/unit/by_hash_cases_400.txt\""
     -DOUT=${PROJECT_BINARY_DIR}/emit_by_hash_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/emit_by_hash_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # larp-shader emit/sites.rs's checks and substitution vs the Rust: 1,500 of 80,000 cases of the Rust's
   # `refdiff sites-gen`; and what the checks read of each instruction (ir::operand_reads among it) on 1,500 of
   # the 20,000 ir-gen programs.
   add_test(NAME refdiff_emit_sites COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=emit "-DARGS=sites ${PROJECT_SOURCE_DIR}/tests/unit/sites_cases_1500.txt"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=emit "-DARGS=sites \"${PROJECT_SOURCE_DIR}/tests/unit/sites_cases_1500.txt\""
     -DOUT=${PROJECT_BINARY_DIR}/emit_sites_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/emit_sites_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   add_test(NAME refdiff_emit_reads COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=emit "-DARGS=reads ${PROJECT_SOURCE_DIR}/tests/unit/ir_programs_20000.txt 1500"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=emit "-DARGS=reads \"${PROJECT_SOURCE_DIR}/tests/unit/ir_programs_20000.txt\" 1500"
     -DOUT=${PROJECT_BINARY_DIR}/emit_reads_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/emit_reads_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # larp-gpu descriptor.rs's record codecs and shape hash vs the Rust: 2,000 of 30,000 cases.
@@ -490,17 +490,17 @@ if(LARP_TESTS)
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # zlib inflate into a fixed buffer (dstorage's inflate_into) vs zlib-rs: 1,500 of 6,000 cases.
   add_test(NAME refdiff_zlib COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=zlib "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/formats_zlib_corpus.bin"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=zlib "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/formats_zlib_corpus.bin\""
     -DOUT=${PROJECT_BINARY_DIR}/zlib_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/formats_zlib_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # The settings file (larp-hle settings/file.rs) vs the Rust: defaults, every setting, 500 of 3,000 files.
   add_test(NAME refdiff_settings_file COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=settings-file "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/hle_settings_corpus.bin"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=settings-file "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/hle_settings_corpus.bin\""
     -DOUT=${PROJECT_BINARY_DIR}/settings_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/hle_settings_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # crash.rs's clwb_len / clwb_loop / cmp_flags vs the Rust: 3,000 of 80,000 cases.
   add_test(NAME refdiff_crash_pure COMMAND ${CMAKE_COMMAND}
-    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=crash-pure "-DARGS=${PROJECT_SOURCE_DIR}/tests/unit/loader_clwb_corpus.bin"
+    -DREFDIFF=$<TARGET_FILE:refdiff> -DMODE=crash-pure "-DARGS=\"${PROJECT_SOURCE_DIR}/tests/unit/loader_clwb_corpus.bin\""
     -DOUT=${PROJECT_BINARY_DIR}/clwb_out.txt -DGOLDEN=${PROJECT_SOURCE_DIR}/tests/unit/loader_clwb_golden.txt
     -P ${PROJECT_SOURCE_DIR}/cmake/RefdiffGolden.cmake)
   # Every larp-game table and lookup, printed as Rust's {:?} (refdiff-rs game-dump).
